@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inventory Tracker</title>
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+  .alert { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Inventory List</h2>
+
+<table id="inventory-table">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Purchase Date</th>
+      <th>In Stock</th>
+      <th>Price</th>
+      <th>Total Amount</th>
+      <th>Min Stock</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- -->
+  </tbody>
+</table>
+
+<script>
+  function updateAndCheckStock() {
+    const rows = document.querySelectorAll('#inventory-table tbody tr');
+    rows.forEach(row => {
+      const inStock = parseInt(row.cells[2].textContent) || 0;
+      const price = parseFloat(row.cells[3].textContent) || 0;
+      const totalAmount = inStock * price;
+
+      //
+      row.cells[4].textContent = totalAmount.toFixed(2);
+
+      const minStock = parseInt(row.cells[5].textContent) || 0;
+      if (inStock < minStock) {
+        row.classList.add('alert');
+      } else {
+        row.classList.remove('alert');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
